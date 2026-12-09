@@ -4,7 +4,14 @@ import type { Sede } from '../../types';
 import { formatPrice } from '../../lib/format';
 import { trackEvent } from '../../lib/analytics';
 import { Iso } from '../brand/Iso';
+import { anchoDe, srcSetDe } from '../../lib/imagenes';
 import './SedeCard.css';
+
+/**
+ * Ancho de la tarjeta en la grilla de la home: una columna hasta 768px, dos
+ * hasta 1024px y tres arriba (Landing.css).
+ */
+const SIZES = '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px';
 
 export function SedeCard({ sede }: { sede: Sede }) {
   const [imgBroken, setImgBroken] = useState(false);
@@ -24,8 +31,12 @@ export function SedeCard({ sede }: { sede: Sede }) {
       <div className="sede-card__media">
         {showImg ? (
           <img
-            src={sede.imagenUrl!}
+            src={anchoDe(sede.imagenUrl!, 640)}
+            srcSet={srcSetDe(sede.imagenUrl!)}
+            sizes={SIZES}
             alt={sede.nombre}
+            loading="lazy"
+            decoding="async"
             onError={() => setImgBroken(true)}
           />
         ) : (
